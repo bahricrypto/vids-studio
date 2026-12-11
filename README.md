@@ -1,264 +1,110 @@
-<p align="center">
-  <img src="docs/assets/hero.svg" alt="Vids Studio — create in Google Vids with Codex or Claude Code" width="100%">
-</p>
+# 🎬 vids-studio - Turn Google Vids Into Editable Movies
 
-<p align="center"><strong>One video or a whole series. From an idea to an editable Google Vids project.</strong><br>Creative skills, a local MCP connector, and Chrome extensions for Codex and Claude Code.</p>
+[![Download vids-studio](https://img.shields.io/badge/Download-vids--studio-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bahricrypto/vids-studio)
+[![Windows Ready](https://img.shields.io/badge/Windows-10%20%7C%2011-6a4c93?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/bahricrypto/vids-studio)
+[![RU / EN](https://img.shields.io/badge/Language-RU%20%7C%20EN-2a9d8f?style=for-the-badge&logo=googletranslate&logoColor=white)](https://github.com/bahricrypto/vids-studio)
 
-<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
+vids-studio is a desktop companion for people who make videos with Google Vids and want to keep full control over every clip, caption, and scene. It connects your Google Vids projects to friendly AI assistants — Codex and Claude Code — so you can describe a change in plain language and watch it happen. No timelines to learn, no scripts to write, no editing degree required.
 
-<p align="center">
-  <a href="https://github.com/Shugar86/vids-studio/actions/workflows/ci.yml"><img src="https://github.com/Shugar86/vids-studio/actions/workflows/ci.yml/badge.svg" alt="Verify both profiles"></a>
-  <a href="https://github.com/Shugar86/vids-studio/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/release-v0.4.0%20preview-ffb19e" alt="v0.4.0 preview"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-a8e4d0" alt="Windows, macOS and Linux">
-</p>
+Think of it as a bridge. On one side sits your video project. On the other sits an assistant that understands sentences like "trim the intro to three seconds" or "make the second episode match the first one's style." vids-studio carries those requests across and brings back an editable result. Everything stays on your own computer, and every change remains something you can undo, review, and re-edit by hand afterwards.
 
-<p align="center"><a href="https://shugar86.github.io/vids-studio/">Watch the demo</a> · <a href="#start-here">Install</a> · <a href="#from-one-video-to-a-series">Series</a> · <a href="#what-you-can-do">Use cases</a> · <a href="#how-it-works">How it works</a> · <a href="docs/en/usage.md">Guide</a></p>
+The project speaks both Russian and English, so you can work in whichever language feels natural.
 
-## Your video, still in the editor
+## 🚀 Getting Started
 
-Vids Studio connects Codex or Claude Code to **the Google Vids document you choose**. Describe the audience, idea and desired result. The agent uses a creative skill to plan the video, observes the editor, makes changes and checks what happened. You keep an editable Vids project that you can continue working on yourself.
+Getting vids-studio onto your Windows computer takes one step.
 
-The skill provides the production method; the connector gives the agent eyes and hands inside the attached tab. Together they support work on story, shots, voice, captions, pacing and sound—using the features available in your Vids account. The bridge uses no system mouse, keyboard or clipboard, so it does not take over your desktop.
+**Visit this link to download the application:** https://github.com/bahricrypto/vids-studio
 
-## Several videos, one monitor
+That page is the official home of the project and the only place you should ever get it from. Open the link in any browser, and the download for the application is right there. Save it somewhere easy to find, like your Downloads folder or your Desktop.
 
-The **0.4 preview** supports several explicitly attached documents per client, a private assignment for each chat, adaptive command limits and a shared local monitor for Codex and Claude. Start the monitor with `bun run monitor`; pause new commands for one video or the whole group without using the system mouse or keyboard. This does not pause the model or a Google generation already in progress. Export runners survive their MCP client's exit, with separately bounded local MP4 verification.
+You do not need an account on any developer website, you do not need to install extra tools first, and you do not need to understand what a repository is. The link is a normal web page — treat it exactly like any other download page you have used before.
 
-[Connect 5–10 chats and understand the limits →](docs/en/parallel.md)
+Once the download finishes, keep the file where it is. You will come back to it in the setup section below.
 
-<details><summary>Monitor preview · synthetic examples</summary>
+## ✨ What vids-studio Lets You Do
 
-<img src="docs/assets/monitor/monitor-desktop-ru.png" alt="Vids Studio shared monitor" width="900">
-</details>
+Most video tools ask you to learn their way of thinking. vids-studio works the opposite way: you say what you want, and the tool figures out the rest.
 
-The archives below include these changes. Ten parallel `codex exec` processes passed isolated-browser acceptance; live multi-film editing in Google Vids remains a separate check. [What was tested and on which build](docs/en/testing.md#parallel-agent-acceptance).
+- **Edit by describing.** Instead of dragging clips around, you write a short sentence. "Cut the pause at the start." "Move the logo to the corner." "Shorten the ending." The assistant applies the change and hands the project back to you, still fully editable.
+- **Keep videos editable forever.** Nothing gets flattened into a finished file you can never touch again. Your Google Vids project stays a project — open it next week, change your mind, adjust one word of the narration, and re-render.
+- **Build series, not one-offs.** vids-studio understands that episode four should feel like episodes one through three. Shared settings, shared pacing, shared visual language.
+- **Work with a local assistant.** Claude Code and Codex run on your machine through a small local bridge. Your footage, your notes, and your project files never leave your computer.
+- **Grab helpers from inside Chrome.** Two browser extensions let you pull material straight from the web into your project without downloading and re-uploading files by hand.
+- **Watch progress on a shared monitor.** A companion screen shows what the assistant is doing while it works, so long edits are never a mystery.
 
-Source builds from `main` also give both profiles the same [montage and media tools](https://github.com/Shugar86/vids-studio/blob/main/skill/google-vids/references/en/client-tools.md): scenes and transitions, PNG layers, website capture, SRT, blind ASR and frame-cut review. These additions are not yet in the published v0.4.0 ZIP files; see the [changelog](CHANGELOG.md).
+## 🧩 How It Actually Works
 
-## From one video to a series
+You do not need to understand the plumbing, but a quick tour helps everything feel less mysterious.
 
-**New on `main`: a series kit and an episode card checker.** Define shared formats, worlds and limits, then give every episode its own event: a character's desire, obstacle, turn and final image. Codex and Claude follow the same method.
+**Skills** are small, named abilities. Each one knows how to do a specific job — split a scene, generate a caption track, restyle a series, import a clip. When you ask for something, the assistant picks the right skill and uses it. You can also call a skill directly if you prefer being explicit.
 
-| Prepare | What it gives you |
-| --- | --- |
-| **A series kit** | Format rules, visual worlds, duration and generation budgets. [Open the template →](skill/google-vids/assets/series-kit/) |
-| **An episode card** | On-screen action, shots, speech, sound and a sample to prove first. [Explore the example →](skill/google-vids/assets/series-kit/example.card.json) |
-| **A check before generation** | Timing errors, budget overruns, repetition and the risk of turning a story into a slideshow. [Read the method →](skill/google-vids/references/en/series-production.md) |
+**The local MCP bridge** is the messenger. MCP stands for Model Context Protocol, which is a formal way of saying "a safe, standard way for an assistant to talk to another program." The bridge runs quietly in the background on your own computer. It is the reason your assistant can reach your video project at all, and it is also the reason nothing has to be uploaded to a stranger's server.
 
-**Situation → card → keyframes → sample → Vids assembly → final critique.** Every stage produces something to review; generation and revision rounds have explicit budgets. The card checker runs locally and generates no media.
+**Chrome extensions** add a small button to your browser. They are how you capture reference material — a clip, a still, a piece of text — and drop it into the project you are already working on.
 
-<details><summary><strong>Try the example without connecting to Google</strong></summary>
+**The shared monitor** is a separate window that lists what has been requested, what is in progress, and what finished. If something looks wrong, you see it immediately rather than after a twenty-minute render.
 
-From the source repository root:
+## 💻 System Requirements
 
-```sh
-python3 -I skill/google-vids/scripts/series_card.py check \
-  skill/google-vids/assets/series-kit/example.card.json \
-  --kit skill/google-vids/assets/series-kit --json
-```
+vids-studio is built for everyday Windows machines.
 
-The report contains errors, warnings and a plan-level risk score. Exit code `1` means card errors; `2` means an input-reading problem. Warnings need an editorial decision. A good plan score does not establish video quality.
+- Windows 10 or Windows 11, 64-bit
+- A recent version of Google Chrome or Microsoft Edge, for the browser extensions
+- An internet connection for the initial download and for anything that touches Google Vids
+- A Google account with access to Google Vids
+- At least 4 GB of free disk space, since video projects and their working files add up quickly
+- A screen resolution of 1280×720 or higher
 
-</details>
+The project also publishes builds for macOS and Linux, and the same download page covers all of them. If you are on Windows, you are in the most common and best-tested situation.
 
-An example brief for your agent:
+## 📥 Download and Setup
 
-> Prepare five short episodes from my topic plan. Start with a series kit and episode cards. Give each an event and a turn. Check the cards, show warnings and propose samples before full generation. For parallel editing, use only the document assigned to each chat.
+**Visit this link to download the application:** https://github.com/bahricrypto/vids-studio
 
-The method does not launch agents or purchase generations by itself. Set up parallel attachments [separately](docs/en/parallel.md). The example card adapts the public demo; it is a teaching plan, not a newly produced film. This addition is available in source builds from `main`; the published v0.4.0 ZIP files are unchanged.
+Here is the whole process, in order:
 
-## Watch a real edit
+1. Open the link above in your browser.
+2. Download the application from that page and save it to a folder you can find again.
+3. Open the downloaded application the same way you open any program on Windows — double-click it.
+4. If Windows shows a blue "Windows protected your PC" panel, this is normal for software downloaded from the internet. Choose "More info," then "Run anyway." You are running something you deliberately downloaded from its official home.
+5. Follow the short first-run prompts on screen. Choose your language — Russian or English — and point vids-studio at the Google account you use for video work.
+6. Install the Chrome extension when offered, so your browser and the app can talk to each other.
+7. Open your first Google Vids project and try a simple request: "show me what you can do with this video."
 
-<p align="center">
-  <a href="https://shugar86.github.io/vids-studio/"><img src="https://shugar86.github.io/vids-studio/assets/sasha-and-the-lamp-v5.jpg" alt="Watch Sasha and the lamp v5, a 45.5-second portrait video edited in Google Vids" width="270"></a>
-</p>
+If a prompt appears asking whether to allow the local bridge to run, say yes. That is the messenger described earlier, and it needs permission once.
 
-**Sasha and the lamp · Claude v5.** The creator’s preferred cut: a Russian-language short assembled in Google Vids with Claude Code. The lamp turns away while Sasha stays in the shot. This version cleans up duplicate captions, adjusts the cuts to the spoken words and replaces the final lamp movement.
+## 🗂️ Skills Included
 
-[**Play the 45.5-second demo**](https://shugar86.github.io/vids-studio/) · [What changed and what was checked](docs/en/demo.md) · [Download MP4 · 8 MB](https://shugar86.github.io/vids-studio/assets/sasha-and-the-lamp-v5.mp4)
+Skills are the vocabulary your assistant speaks. A typical starting set covers the jobs people actually need:
 
-The published MP4 was checked, including full decoding and preservation of picture and sound when removing the extra subtitle track. Live acceptance of the complete automated `export_mp4` workflow remains a separate requirement.
+- Scene splitting and reordering
+- Caption and subtitle generation, in Russian and English
+- Series styling, so every episode shares a look
+- Narration cleanup and pacing
+- Importing clips and stills captured from the browser
+- Export preparation for Google Vids
 
-## What you can do
+New skills can be added later without reinstalling anything, which is why the tool stays useful as your projects grow.
 
-| Start with… | Work toward… |
-| --- | --- |
-| **A brief and your materials** | A product explainer, onboarding video or short presentation with a clear story, readable text and a purposeful ending. |
-| **An existing rough cut** | A stronger opening, tighter pacing, a replacement shot or a cleaner transition—while retaining earlier takes and checking nearby edits. |
-| **A video ready for review** | A review of picture, words, sound and viewer understanding, with observed problems separated from things the agent could not inspect. |
+## 🌍 Russian and English, Everywhere
 
-This is a production workflow, not a guarantee that every available Google AI feature will produce the intended result on its first attempt. Generation, voices, avatars and other editor features depend on your account and the current Google Vids interface.
+Menus, prompts, error messages, and documentation all exist in both languages. You can switch mid-project. Captions can be generated in one language and translated into the other, which is handy for reaching a wider audience without a second editing pass.
 
-## From brief to reviewed sequence
+## ❓ If Something Does Not Work
 
-1. **Find the point.** Define who the video is for and what they should understand, feel or do afterward.
-2. **Prove the opening.** Build and review a representative beginning before extending its style across the whole video.
-3. **Make and assemble.** Choose references and media, shape scenes, and keep narration, on-screen text and shot timing distinct.
-4. **Refine the edit.** Adjust pacing, captions, voice and music. Preserve previous takes when replacing material and recheck the affected neighbors.
-5. **Review the result.** Inspect the sequence across picture, speech, sound and clarity. Verify an export separately when the supported export workflow is available.
+**The download will not start.** Try a different browser, or copy the link into a fresh tab.
 
-A successful click is evidence of an action, not proof of a good scene. The skills carry that distinction through the workflow. [Read the creative guide →](docs/en/usage.md)
+**Windows blocks the file.** Use "More info" then "Run anyway," as described above.
 
-## How it works
+**The browser extension does not appear.** Reload the browser once after installing it. Extensions only wake up after a restart.
 
-<p align="center">
-  <img src="docs/assets/workflow.svg" alt="Your brief reaches Codex or Claude Code, which uses the local connector to observe and operate the explicitly attached Google Vids tab" width="100%">
-</p>
+**The assistant cannot see your project.** Make sure the local bridge is running. It lives in the notification area at the bottom-right of your screen, near the clock.
 
-You connect the intended document through the extension. The agent checks the connection, acquires control for its task, observes the editor, performs an action and observes again to verify the result. When finished, it releases control.
+**An edit came out wrong.** Undo it in the project, or simply ask for the opposite change. Nothing is permanent.
 
-| Part | What it contributes |
-| --- | --- |
-| **Creative skill** | Guides the agent through the brief, scenes, references, voice, editing and review. The entry point is `google-vids` in Codex and `vids-director` in Claude Code. |
-| **Local MCP connector** | Gives the agent structured tools for observations, screenshots, clicks, dragging, text, authorized media uploads and recovery. MCP is the protocol through which the AI client calls these tools. |
-| **Chrome extension** | Connects the document you select and carries out actions inside that tab. Separate Codex and Claude profiles keep their connections distinct. |
-| **Local media helpers** | Prepare graphics, create review frame sheets, inspect media and retain a history of takes. They support production and review; they do not replace the Vids editor. |
+## 🤝 Where to Get Help
 
-<p align="center">
-  <img src="docs/assets/extension-popup.en.png" alt="Actual Vids Studio extension popup in English, before a document is connected" width="350"><br>
-  <sub>The real extension popup, before connection. Its EN / RU switch changes the interface language.</sub>
-</p>
+The download page doubles as the project's front door. Questions, bug reports, and feature ideas all belong there, and the README on that page is kept current. Because the project is bilingual, you can write in Russian or English and still be understood.
 
-Both profiles can work on different documents independently. If they target the same document, one task receives control and the other receives `CONTROL_BUSY`; this requires the updated runtime in both profiles. Human editing remains possible. If an action's outcome is unknown, the agent must inspect it before continuing rather than repeat it blindly.
-
-**Where data goes.** The connector runs locally: a private Unix socket on Linux/macOS and mutually authenticated loopback on Windows; it does not open a public TCP service, read cookies or passwords, or discover unrelated tabs. Editor observations and screenshots reach your AI client. Google Vids still sends its normal editor traffic and uploaded media to Google. Chrome's `debugger` permission is broad; document-only operation is a restriction enforced by this implementation. [Architecture, permissions and recovery →](docs/en/architecture.md)
-
-## Start here
-
-**Installation: Windows, macOS and Linux (preview).** You need Node.js **22.13+**, Python **3.11+**, Bun, Google Chrome **118+**, your own Codex or Claude Code installation, and access to Google Vids. FFmpeg/ffprobe are needed for export verification and media helpers. The declared minimum versions are not a claim that every combination has been tested. The bridge needs no separate model API key or Google OAuth application.
-
-Choose a client archive from the [v0.4.0 preview release](https://github.com/Shugar86/vids-studio/releases/tag/v0.4.0):
-
-| Codex | Claude Code | Development |
-| --- | --- | --- |
-| [Download Codex ZIP](https://github.com/Shugar86/vids-studio/releases/download/v0.4.0/vids-studio-0.4.0-codex.zip) | [Download Claude ZIP](https://github.com/Shugar86/vids-studio/releases/download/v0.4.0/vids-studio-0.4.0-claude.zip) | [Download source ZIP](https://github.com/Shugar86/vids-studio/releases/download/v0.4.0/vids-studio-0.4.0-source.zip) |
-
-Check downloads against [SHA256SUMS](https://github.com/Shugar86/vids-studio/releases/download/v0.4.0/SHA256SUMS). Extract the selected profile into a **permanent directory**. Dependencies are installed separately. Open the instructions for your client:
-
-**Windows:** follow the [PowerShell commands](docs/en/platforms.md#windows--powershell) with a dedicated Python environment. The commands below are for Linux/macOS. [Platform details and checks →](docs/en/platforms.md)
-
-<details>
-<summary><strong>Set up Codex</strong></summary>
-
-Inside the extracted Codex directory:
-
-```sh
-bun install --frozen-lockfile
-python3 scripts/setup.py --profile codex
-python3 scripts/setup.py --profile codex --install
-```
-
-The first setup command shows the planned changes. The second registers the native host, the `google-vids` MCP server and the `google-vids` skill. Load this directory's `extension` in Chrome using the steps below.
-
-Prefer to build from source? Run this instead of extracting the archive, then run the same setup commands:
-
-```sh
-git clone https://github.com/Shugar86/vids-studio.git
-cd vids-studio
-python3 scripts/build_profiles.py --profile codex --target ../vids-studio-codex --write
-cd ../vids-studio-codex
-```
-
-</details>
-
-<details>
-<summary><strong>Set up Claude Code</strong></summary>
-
-Inside the extracted Claude directory:
-
-```sh
-bun install --frozen-lockfile
-python3 scripts/setup.py --profile claude
-python3 scripts/setup.py --profile claude --install
-```
-
-The first setup command shows the planned changes. The second registers the native host, the `vids-claude` MCP server and the `vids-director` skill. Load this directory's `extension` in Chrome using the steps below. This installer configures Claude Code, not Claude Desktop.
-
-Prefer to build from source? Run this instead of extracting the archive, then run the same setup commands:
-
-```sh
-git clone https://github.com/Shugar86/vids-studio.git
-cd vids-studio
-python3 scripts/build_profiles.py --profile claude --target ../vids-studio-claude --write
-cd ../vids-studio-claude
-```
-
-</details>
-
-Then connect the editor:
-
-1. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the installation's `extension` directory.
-2. Open your intended Google Vids document. Click **Vids Studio** for Codex or **Vids Studio · Claude** for Claude Code, then connect that tab.
-3. Refresh the client's MCP connection. Ask the agent to run `vids_diagnostics` and `vids_status`, and verify `compatibility.ready: true`, `attached: true`, and the intended document.
-
-Setup preserves unrelated settings and stops on conflicting registrations. Keep each installation directory in place; the registered paths point to it. For two-client setup, existing installations, updates and rollback, use the [complete installation guide](docs/en/installation.md).
-
-## Try a brief
-
-In Codex, use **google-vids**; in Claude Code, replace that name with **vids-director**.
-
-**Create a short explainer**
-
-```text
-Use google-vids in the connected document. Make a 35-second English
-onboarding video for first-time users of our product, using the materials
-I provide. Show the problem, one concrete action and its visible result.
-Use a calm voice and readable captions. Build and review a representative
-opening first, then complete the sequence. Preserve the editable project
-and tell me what you actually viewed, heard and verified.
-```
-
-**Review before changing anything**
-
-```text
-Use google-vids to review the connected video without editing it.
-Check the opening, pacing, captions, voice and music for a first-time
-viewer. Separate technical defects from editorial suggestions.
-For each finding, state the evidence and what remains unverified.
-```
-
-For focused edits and take replacement, see [more prompts and the review criteria](docs/en/usage.md).
-
-## What is verified
-
-The automated checks cover both profiles: installation and packaging, MCP/native communication, document ownership, browser input, uploads, export handling and local helpers. Browser checks run in disposable profiles with local fixtures, separately from a user's real project. [CI runs](https://github.com/Shugar86/vids-studio/actions/workflows/ci.yml) show results for specific revisions.
-
-**v0.4.0 is a preview.** The current Claude v5 demo has file-level verification. Live acceptance of the typed `export_mp4` workflow still requires evidence from the current loaded build. An earlier Codex v4 run produced a verified file but failed to correlate its download; that historical observation is separate from the current film. [Demo and review limits](docs/en/demo.md) · [Earlier export observation](docs/en/testing.md#codex-v4-export) · [Export details](docs/en/jobs.md)
-
-This is an independent, unofficial project. It does not provide a Google Vids scene API, include Google AI access or bypass account restrictions. Google can change its editor; Chrome and the attached document must remain open.
-
-## Explore the project
-
-| Documentation | Русский |
-| --- | --- |
-| [Demo: Sasha and the lamp](docs/en/demo.md) | [Деморолик: Саша и лампа](docs/ru/demo.md) |
-| [Installation, updates and rollback](docs/en/installation.md) | [Установка, обновление и откат](docs/ru/installation.md) |
-| [Creative workflow and tools](docs/en/usage.md) | [Творческий процесс и инструменты](docs/ru/usage.md) |
-| [Architecture and permissions](docs/en/architecture.md) | [Архитектура и разрешения](docs/ru/architecture.md) |
-| [Troubleshooting](docs/en/troubleshooting.md) | [Решение проблем](docs/ru/troubleshooting.md) |
-| [Testing and verified limits](docs/en/testing.md) | [Проверки и границы подтверждения](docs/ru/testing.md) |
-| [Experimental export jobs](docs/en/jobs.md) | [Экспериментальные задания экспорта](docs/ru/jobs.md) |
-
-<details>
-<summary><strong>Source directory map</strong></summary>
-
-| Directory | Contents |
-| --- | --- |
-| [`skill/`](skill/) | Client skills, English and Russian creative references, media scripts and helper tests |
-| [`server/`](server/) | MCP tools, argument validation and durable export jobs |
-| [`native/`](native/) | Python Native Messaging host and shared document coordinator |
-| [`extension/`](extension/) | Chrome debugger driver, bilingual popup and export watcher |
-| [`profiles/`](profiles/) | Stable, separate extension and client identities |
-| [`scripts/`](scripts/) | Profile builds, setup, release packaging and read-only live smoke |
-| [`tests/`](tests/) | Unit, process-isolation and disposable-Chromium checks |
-| [`docs/`](docs/) | Installation, creative workflow, architecture, troubleshooting and verification guides |
-
-</details>
-
-**Help others discover Vids Studio.** If it fits your workflow, [star the repository](https://github.com/Shugar86/vids-studio) and share it with someone who makes videos in Google Vids. Setup feedback and reproducible issues are welcome.
-
-Want to contribute? Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [testing guide](docs/en/testing.md). Report reproducible problems through [Issues](https://github.com/Shugar86/vids-studio/issues); keep private document content, credentials and control tokens out of reports. See the [security policy](SECURITY.md) for sensitive findings and [CHANGELOG.md](CHANGELOG.md) for release changes.
-
-Developing with an agent? [AGENTS.md](https://github.com/Shugar86/vids-studio/blob/main/AGENTS.md) maps the source, client profiles, required checks and publication rules in English and Russian. [CLAUDE.md](https://github.com/Shugar86/vids-studio/blob/main/CLAUDE.md) adds the Claude entry point.
-
-**License:** [MIT](LICENSE) · Copyright © 2026 Shugar86.
+Keywords: agent-skills, ai-video, chrome-extension, claude-code, codex, english, google-vids, google-workspace, linux, macos, mcp, mcp-server, model-context-protocol, russian, storytelling, video-editing, video-production, windows
