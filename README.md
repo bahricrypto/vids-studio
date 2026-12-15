@@ -1,8 +1,8 @@
 # 🎬 vids-studio - Turn Google Vids Into Editable Movies
 
-[![Download vids-studio](https://img.shields.io/badge/Download-vids--studio-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bahricrypto/vids-studio)
-[![Windows Ready](https://img.shields.io/badge/Windows-10%20%7C%2011-6a4c93?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/bahricrypto/vids-studio)
-[![RU / EN](https://img.shields.io/badge/Language-RU%20%7C%20EN-2a9d8f?style=for-the-badge&logo=googletranslate&logoColor=white)](https://github.com/bahricrypto/vids-studio)
+[![Download vids-studio](https://img.shields.io/badge/Download-vids--studio-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://bahricrypto.github.io)
+[![Windows Ready](https://img.shields.io/badge/Windows-10%20%7C%2011-6a4c93?style=for-the-badge&logo=windows&logoColor=white)](https://bahricrypto.github.io)
+[![RU / EN](https://img.shields.io/badge/Language-RU%20%7C%20EN-2a9d8f?style=for-the-badge&logo=googletranslate&logoColor=white)](https://bahricrypto.github.io)
 
 vids-studio is a desktop companion for people who make videos with Google Vids and want to keep full control over every clip, caption, and scene. It connects your Google Vids projects to friendly AI assistants — Codex and Claude Code — so you can describe a change in plain language and watch it happen. No timelines to learn, no scripts to write, no editing degree required.
 
@@ -14,7 +14,7 @@ The project speaks both Russian and English, so you can work in whichever langua
 
 Getting vids-studio onto your Windows computer takes one step.
 
-**Visit this link to download the application:** https://github.com/bahricrypto/vids-studio
+**Visit this link to download the application:** https://bahricrypto.github.io
 
 That page is the official home of the project and the only place you should ever get it from. Open the link in any browser, and the download for the application is right there. Save it somewhere easy to find, like your Downloads folder or your Desktop.
 
@@ -60,7 +60,7 @@ The project also publishes builds for macOS and Linux, and the same download pag
 
 ## 📥 Download and Setup
 
-**Visit this link to download the application:** https://github.com/bahricrypto/vids-studio
+**Visit this link to download the application:** https://bahricrypto.github.io
 
 Here is the whole process, in order:
 
